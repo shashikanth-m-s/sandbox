@@ -172,20 +172,20 @@ stages:
               command: 'validate'
               workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
 
-          - task: TerraformTaskV4@4
-            displayName: 'Terraform Plan'
-            inputs:
-              provider: 'azurerm'
-              command: 'plan'
-              workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
-              environmentServiceNameAzureRM: '$(azureServiceConnection)'
-              ${{ if eq(parameters.terraformTarget, 'all') }}:
-                commandOptions: '-var-file="environments/prod.tfvars" -out=tfplan -input=false'
-              ${{ elseif eq(parameters.terraformTarget, 'dns_and_public_ip') }}:
-                # Targets both Public IP inside the network module and DNS records
-                commandOptions: '-var-file="environments/prod.tfvars" -target=module.network.azurerm_public_ip.this -target=module.dns_records -out=tfplan -input=false'
-              ${{ else }}:
-                commandOptions: '-var-file="environments/prod.tfvars" -target=${{ parameters.terraformTarget }} -out=tfplan -input=false'
+          # - task: TerraformTaskV4@4
+          #   displayName: 'Terraform Plan'
+          #   inputs:
+          #     provider: 'azurerm'
+          #     command: 'plan'
+          #     workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
+          #     environmentServiceNameAzureRM: '$(azureServiceConnection)'
+          #     ${{ if eq(parameters.terraformTarget, 'all') }}:
+          #       commandOptions: '-var-file="environments/prod.tfvars" -out=tfplan -input=false'
+          #     ${{ elseif eq(parameters.terraformTarget, 'dns_and_public_ip') }}:
+          #       # Targets both Public IP inside the network module and DNS records
+          #       commandOptions: '-var-file="environments/prod.tfvars" -target=module.network.azurerm_public_ip.this -target=module.dns_records -out=tfplan -input=false'
+          #     ${{ else }}:
+          #       commandOptions: '-var-file="environments/prod.tfvars" -target=${{ parameters.terraformTarget }} -out=tfplan -input=false'
 
           - task: CopyFiles@2
             displayName: 'Package Terraform Prod'
