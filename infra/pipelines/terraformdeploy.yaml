@@ -115,14 +115,14 @@ stages:
           #     workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
           #     environmentServiceNameAzureRM: '$(azureServiceConnection)'
           #     commandOptions: '-out=tfplan -input=false'
-          # - task: TerraformTaskV4@4
-          #   displayName: 'Terraform Apply - Dev'
-          #   inputs:
-          #     provider: 'azurerm'
-          #     command: 'apply'
-          #     workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
-          #     environmentServiceNameAzureRM: '$(azureServiceConnection)'
-          #     commandOptions: '-var-file=dev.tfvars -auto-approve -input=false'
+          - task: TerraformTaskV4@4
+            displayName: 'Terraform Apply - Dev'
+            inputs:
+              provider: 'azurerm'
+              command: 'apply'
+              workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
+              environmentServiceNameAzureRM: '$(azureServiceConnection)'
+              commandOptions: '-var-file="environments/dev.tfvars" -auto-approve -input=false'
 
 
 # ============================================================
