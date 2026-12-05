@@ -1,13 +1,13 @@
-parameters:
-  - name: terraformTarget
-    displayName: 'Terraform Target Selection'
-    type: string
-    default: 'all'
-    values:
-      - 'dns_and_public_ip'
-      - 'module.dns_records'
-      - 'module.public_dns'
-      - 'all'
+# parameters:
+#   - name: terraformTarget
+#     displayName: 'Terraform Target Selection'
+#     type: string
+#     default: 'all'
+#     values:
+#       - 'dns_and_public_ip'
+#       - 'module.dns_records'
+#       - 'module.public_dns'
+#       - 'all'
 
 trigger: none
 #   branches:
@@ -64,7 +64,7 @@ stages:
               provider: 'azurerm'
               command: 'validate'
               workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
-              
+
           - task: TerraformTaskV4@4
             displayName: 'Terraform Plan'
             inputs:
@@ -72,7 +72,7 @@ stages:
               command: 'plan'
               workingDirectory: '$(Build.SourcesDirectory)/infra/terraform'
               environmentServiceNameAzureRM: '$(azureServiceConnection)'
-              commandOptions: '-out=tfplan -input=false'
+              commandOptions: '-var-file="environments/dev.tfvars" -out=tfplan -input=false'
 
           # - task: TerraformTaskV4@4
           #   displayName: 'Terraform Plan'
