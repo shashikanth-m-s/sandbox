@@ -5,9 +5,9 @@ trigger: none
 
 variables:
   azureServiceConnection: 'sandboxSC'
-  resourceGroupName: '1-eb44138c-playground-sandbox'
-  azureServiceConnectionProd: 'sandboxfree'
-  resourceGroupNameProd: 'sms-rg-core-pd'
+  resourceGroupName: '1-b3ee4737-playground-sandbox'
+  # azureServiceConnectionProd: 'sandboxfree'
+  # resourceGroupNameProd: 'sms-rg-core-pd'
 
 stages:
 
