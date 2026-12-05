@@ -1,4 +1,4 @@
-resource_group_name = "1-eb44138c-playground-sandbox"
+resource_group_name = "1-b3ee4737-playground-sandbox"
 
 location = "East US"
 
